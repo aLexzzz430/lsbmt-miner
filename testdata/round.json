@@ -1,0 +1,17 @@
+{
+  "version": "LSBMT/0.1-draft",
+  "mode": "example",
+  "round_id": "DEMO-01",
+  "status": "DEMO",
+  "opens_ms": null,
+  "closes_ms": null,
+  "tasks": [
+    {
+      "task_id": "DEMO-01-A",
+      "profile": "IDX32-I64",
+      "task": "task.json",
+      "pool_id": "LAB5M-A",
+      "pool": "pool.json"
+    }
+  ]
+}

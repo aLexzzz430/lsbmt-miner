@@ -1,0 +1,14 @@
+{
+  "mode": "example",
+  "round_id": "DEMO-01",
+  "task_id": "DEMO-01-A",
+  "receipt_id": "EXAMPLE-RECEIPT",
+  "status": "DEMO",
+  "verdict": "QUALIFIED",
+  "G": 48,
+  "S": 255,
+  "P": 230,
+  "ranked_first": true,
+  "applied": false,
+  "reason": "离线样例中排名第一，未提交至线上，未写入任何模型"
+}
