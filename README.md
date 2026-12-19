@@ -1,6 +1,39 @@
 # LSBMT Miner
 
+[中文参与指南](#中文参与指南) · [Download / 下载](https://github.com/aLexzzz430/lsbmt-miner/releases/latest) · [Report a run / 反馈一轮结果](https://github.com/aLexzzz430/lsbmt-miner/issues/1)
+
+**How much can you change by choosing 32 weights together?** In our [offline puzzle](testdata), changing one index at a time from the starting point adds at most **2** groups of satisfied constraints. One published combination adds **48**. Can your search find a better one?
+
+### Try one live round
+
+LSBMT is a volunteer computing experiment on the output layer of a 5M-parameter Transformer. The MIT-licensed Go client gets a public pool and an integer puzzle, searches locally and sends its best 32 indices. No GPU, model download, sign-up or API key. Participation uses CPU time and network traffic. There are no tokens or payments.
+
+Download and extract a [release archive](https://github.com/aLexzzz430/lsbmt-miner/releases/latest). In the folder containing the executable, run the command for your system.
+
+| Platform | File suffix | Run once |
+|---|---|---|
+| Windows x64 | `windows-amd64.zip` | `.\lsbmt-miner.exe -once` in PowerShell |
+| macOS | `darwin-arm64.zip` (Apple Silicon) or `darwin-amd64.zip` (Intel) | `./lsbmt-miner -once` |
+| Linux | `linux-amd64.tar.gz` or `linux-arm64.tar.gz` | `./lsbmt-miner -once` |
+
+The archives are unsigned. To build from source, use Go 1.22+ and run `go build -o lsbmt-miner .` on macOS/Linux or `go build -o lsbmt-miner.exe .` on Windows. The client uses only the Go standard library.
+
+- By default, one CPU thread searches for up to 8 seconds per 60-second round. With `-once` the program exits after a settled receipt. Without it, the program keeps joining rounds. Ctrl+C stops it. The [temporary endpoint](network.json) can go offline and the client retries.
+- The console is in Chinese. `SETTLED` confirms completion. `NO_GAIN` means zero additional groups. `写入=true` means the operator reports a model update. [Tell us how it went](https://github.com/aLexzzz430/lsbmt-miner/issues/1) with just your OS, architecture, round and verdict.
+- The client creates a local identity. Keep `identity.seed` and `state.json` private. The server receives a public key, signature, timestamp, round and task IDs, and final indices. Submissions under one key are linkable. The server and tunnel provider can see your IP address.
+- The operator manages the model privately. The public score measures satisfaction of mathematical constraints. Whether these gains translate into better language ability is an open research question.
+
+### Try the puzzle offline
+
+From a source checkout run `go test -run TestPublishedExample -v .` to verify the reference histogram and [11 published combinations](testdata/vectors.json) without contacting the testnet. The score S saturates at 255. Compare G, the number of fully satisfied new groups, on the **same task**. For live search strategies see [search.go](search.go) and for exact scoring see [task.go](task.go).
+
+## 中文参与指南
+
 **5M 开放测试网 · 免注册 · 本地 CPU 搜索 · MIT**
+
+同一道[离线样题](testdata/vectors.json)，从起点只换一个编号最多新增 **2 组**，联合搜索已有组合能新增 **48 组**。欢迎挑战这个结果，也欢迎[帮忙实测一轮](https://github.com/aLexzzz430/lsbmt-miner/issues/1)。
+
+第一次建议只跑一轮。在解压目录里，Windows 用 PowerShell 执行 `.\lsbmt-miner.exe -once`，macOS 和 Linux 执行 `./lsbmt-miner -once`。看到 `SETTLED` 就完成了，`NO_GAIN` 也说明成功收到了回执。
 
 下载后解压，运行客户端即可。首次启动会生成本机身份，自动连接测试网、领取一道数学题、寻找 32 个权重编号的组合并提交本轮最佳解。客户端会等到结算后继续下一轮。
 
