@@ -1,0 +1,39 @@
+name: Test public task download
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  read_only:
+    name: Read public directory, task and pool
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check external HTTPS downloads without a miner identity
+        run: |
+          python3 - <<'PY'
+          import json, re, urllib.request
+          from pathlib import Path
+          address = json.loads(Path("network.json").read_text())["endpoint"]
+          assert re.fullmatch(r"https://[a-z0-9-]+\.trycloudflare\.com", address)
+          def get(path):
+              with urllib.request.urlopen(address + path, timeout=15) as res:
+                  assert res.status == 200
+                  raw = res.read(4194304)
+                  print(path, res.status, len(raw), 'bytes', flush=True)
+                  return json.loads(raw)
+          directory = get("/v1/rounds/current")
+          desc = directory["tasks"][0]
+          assert desc["task"] == "/v1/tasks/"+desc["task_id"]
+          assert desc["pool"] == "/files/"+desc["pool_id"]+".json"
+          t = get(desc["task"])
+          p = get(desc["pool"])
+          assert t["mode"] == "live" and t["round_id"] == directory["round_id"]
+          assert t["pool_id"] == p["pool_id"] == desc["pool_id"]
+          assert len(t["anchor"]) == len(t["slots"]) == 32
+          assert all(len(p["groups"][j]) == 256 for j in t["slots"])
+          print("Public 5M round", directory["round_id"], directory["status"], "downloaded")
+          PY
