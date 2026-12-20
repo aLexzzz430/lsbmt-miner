@@ -1,5 +1,13 @@
 # LSBMT Miner · 27B Genesis
 
+**[Try one round in your browser · Genesis 100](https://instructors-vegetables-formats-held.trycloudflare.com/weighthub/#github)** · [浏览器直接参与，无需下载](https://instructors-vegetables-formats-held.trycloudflare.com/weighthub/#github)
+
+Can you find a patch that preserves the model's existing mathematical relations and adds a new one? Choose **Mine weights**, **Merge patches** or **Repair conflicts** in WeightHub. Click Start to run one CPU worker. A qualifying solution is submitted automatically. Rounds last 60 seconds. No registration, API key, GPU or model download.
+
+The first 100 non-operator signing identities with a qualifying solution get a Genesis number. You can qualify without winning. The leaderboard tracks accepted versions and how many of your changed positions have survived later edits. Identities can be generated freely, so the count is not a head count.
+
+This is an experiment on 32 output weights per round. We have not demonstrated language ability. There are no tokens or payments. The browser stores your signing identity locally. The temporary host may change. The [network directory](network.json) lists the current endpoint. Append `/weighthub/` to open the browser client. Never paste a CLI identity seed into a website.
+
 [中文参与指南](#中文参与指南) · [Download / 下载](https://github.com/aLexzzz430/lsbmt-miner/releases/latest) · [Report a run / 反馈一轮结果](https://github.com/aLexzzz430/lsbmt-miner/issues)
 
 **Can a local weight change make an output preference stable across a continuous range of channel mixtures?** The 27B network opens one block of 32 output weights at a time. The initial model was selected from a 270-billion-entry public pool. There are no pretrained weights or language examples in the search.
@@ -38,6 +46,10 @@ Run `go test ./...` to check the public pool mapping and a **historical 5M** sco
 From a source checkout run `go test -run TestPublishedExample -v .` to verify the reference histogram and [11 published combinations](testdata/vectors.json) without contacting the testnet. The score S saturates at 255. Compare G, the number of fully satisfied new groups, on the **same task**. For live search strategies see [search.go](search.go) and for exact scoring see [task.go](task.go).
 
 ## 中文参与指南
+
+**[在 WeightHub 试一轮](https://instructors-vegetables-formats-held.trycloudflare.com/weighthub/#github)**。选择挖掘权重、合并补丁或修复冲突，点击开始。浏览器用一个 CPU 线程搜索，找到达标解后自动提交。每轮 60 秒，不用注册、申请 API Key 或下载模型。
+
+最先提交合格解的 100 个外部签名身份将获得创世编号。项目矿工单列，无需赢得当轮即可获得编号。可在“我的贡献”查看录取版本和仍保留的权重位置。身份数不能当作人数。项目只衡量指定的数学关系，尚未证明语言能力，没有代币和报酬。浏览器身份保存在当前站点，临时地址可能变化，请勿把客户端私钥粘贴到网页。
 
 **27B 创世池 · 免注册 · 本地 CPU 搜索 · MIT**
 
