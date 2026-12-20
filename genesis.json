@@ -1,0 +1,2590 @@
+{
+  "network": "lsbmt-27b-01",
+  "parameters": 27000000000,
+  "pool_addresses": 270000000000,
+  "universe_addresses": 2350000000000,
+  "group_sizes": [
+    26,
+    26,
+    26,
+    25,
+    25
+  ],
+  "candidate_count": 256,
+  "fraction_bits": 15,
+  "pool_seed_hex": "d45b1332aec550d3",
+  "pool_algorithm": "SplitMix64 finalizer with initial increment on seed + address, top 8 bits as intra-bin jitter",
+  "laws": {
+    "embedding": "z*sqrt(3)",
+    "hidden": "z*sqrt(3/7680)",
+    "ffn": "z*sqrt(3/33460)",
+    "gain": "1+z/32"
+  },
+  "arch": {
+    "kind": "causal pre-LayerNorm Transformer",
+    "layers": 36,
+    "width": 7680,
+    "ffn": 33460,
+    "heads": 60,
+    "head_width": 128,
+    "vocab": "bytes 0..255",
+    "position": "sinusoidal base 10000, positions start at zero, sin even cos odd",
+    "norm": "centered, variance denominator d, epsilon=1e-5, learned gain only",
+    "activation": "GELU (erf)",
+    "bias": false,
+    "tied": false,
+    "attention": "causal softmax(QK^T/sqrt(128))",
+    "order": "row major [out,in] except token [vocab,d] and down_T [ffn,d]",
+    "context": 4096
+  },
+  "tensors": [
+    {
+      "name": "token",
+      "offset": 0,
+      "shape": [
+        256,
+        7680
+      ],
+      "law": "embedding"
+    },
+    {
+      "name": "layers.0.attn_norm",
+      "offset": 1966080,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.0.q",
+      "offset": 1973760,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.0.k",
+      "offset": 60956160,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.0.v",
+      "offset": 119938560,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.0.o",
+      "offset": 178920960,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.0.ffn_norm",
+      "offset": 237903360,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.0.up",
+      "offset": 237911040,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.0.down_T",
+      "offset": 494883840,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.1.attn_norm",
+      "offset": 751856640,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.1.q",
+      "offset": 751864320,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.1.k",
+      "offset": 810846720,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.1.v",
+      "offset": 869829120,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.1.o",
+      "offset": 928811520,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.1.ffn_norm",
+      "offset": 987793920,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.1.up",
+      "offset": 987801600,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.1.down_T",
+      "offset": 1244774400,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.2.attn_norm",
+      "offset": 1501747200,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.2.q",
+      "offset": 1501754880,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.2.k",
+      "offset": 1560737280,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.2.v",
+      "offset": 1619719680,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.2.o",
+      "offset": 1678702080,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.2.ffn_norm",
+      "offset": 1737684480,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.2.up",
+      "offset": 1737692160,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.2.down_T",
+      "offset": 1994664960,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.3.attn_norm",
+      "offset": 2251637760,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.3.q",
+      "offset": 2251645440,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.3.k",
+      "offset": 2310627840,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.3.v",
+      "offset": 2369610240,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.3.o",
+      "offset": 2428592640,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.3.ffn_norm",
+      "offset": 2487575040,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.3.up",
+      "offset": 2487582720,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.3.down_T",
+      "offset": 2744555520,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.4.attn_norm",
+      "offset": 3001528320,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.4.q",
+      "offset": 3001536000,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.4.k",
+      "offset": 3060518400,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.4.v",
+      "offset": 3119500800,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.4.o",
+      "offset": 3178483200,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.4.ffn_norm",
+      "offset": 3237465600,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.4.up",
+      "offset": 3237473280,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.4.down_T",
+      "offset": 3494446080,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.5.attn_norm",
+      "offset": 3751418880,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.5.q",
+      "offset": 3751426560,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.5.k",
+      "offset": 3810408960,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.5.v",
+      "offset": 3869391360,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.5.o",
+      "offset": 3928373760,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.5.ffn_norm",
+      "offset": 3987356160,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.5.up",
+      "offset": 3987363840,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.5.down_T",
+      "offset": 4244336640,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.6.attn_norm",
+      "offset": 4501309440,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.6.q",
+      "offset": 4501317120,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.6.k",
+      "offset": 4560299520,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.6.v",
+      "offset": 4619281920,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.6.o",
+      "offset": 4678264320,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.6.ffn_norm",
+      "offset": 4737246720,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.6.up",
+      "offset": 4737254400,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.6.down_T",
+      "offset": 4994227200,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.7.attn_norm",
+      "offset": 5251200000,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.7.q",
+      "offset": 5251207680,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.7.k",
+      "offset": 5310190080,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.7.v",
+      "offset": 5369172480,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.7.o",
+      "offset": 5428154880,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.7.ffn_norm",
+      "offset": 5487137280,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.7.up",
+      "offset": 5487144960,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.7.down_T",
+      "offset": 5744117760,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.8.attn_norm",
+      "offset": 6001090560,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.8.q",
+      "offset": 6001098240,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.8.k",
+      "offset": 6060080640,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.8.v",
+      "offset": 6119063040,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.8.o",
+      "offset": 6178045440,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.8.ffn_norm",
+      "offset": 6237027840,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.8.up",
+      "offset": 6237035520,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.8.down_T",
+      "offset": 6494008320,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.9.attn_norm",
+      "offset": 6750981120,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.9.q",
+      "offset": 6750988800,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.9.k",
+      "offset": 6809971200,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.9.v",
+      "offset": 6868953600,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.9.o",
+      "offset": 6927936000,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.9.ffn_norm",
+      "offset": 6986918400,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.9.up",
+      "offset": 6986926080,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.9.down_T",
+      "offset": 7243898880,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.10.attn_norm",
+      "offset": 7500871680,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.10.q",
+      "offset": 7500879360,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.10.k",
+      "offset": 7559861760,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.10.v",
+      "offset": 7618844160,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.10.o",
+      "offset": 7677826560,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.10.ffn_norm",
+      "offset": 7736808960,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.10.up",
+      "offset": 7736816640,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.10.down_T",
+      "offset": 7993789440,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.11.attn_norm",
+      "offset": 8250762240,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.11.q",
+      "offset": 8250769920,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.11.k",
+      "offset": 8309752320,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.11.v",
+      "offset": 8368734720,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.11.o",
+      "offset": 8427717120,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.11.ffn_norm",
+      "offset": 8486699520,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.11.up",
+      "offset": 8486707200,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.11.down_T",
+      "offset": 8743680000,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.12.attn_norm",
+      "offset": 9000652800,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.12.q",
+      "offset": 9000660480,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.12.k",
+      "offset": 9059642880,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.12.v",
+      "offset": 9118625280,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.12.o",
+      "offset": 9177607680,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.12.ffn_norm",
+      "offset": 9236590080,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.12.up",
+      "offset": 9236597760,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.12.down_T",
+      "offset": 9493570560,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.13.attn_norm",
+      "offset": 9750543360,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.13.q",
+      "offset": 9750551040,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.13.k",
+      "offset": 9809533440,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.13.v",
+      "offset": 9868515840,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.13.o",
+      "offset": 9927498240,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.13.ffn_norm",
+      "offset": 9986480640,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.13.up",
+      "offset": 9986488320,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.13.down_T",
+      "offset": 10243461120,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.14.attn_norm",
+      "offset": 10500433920,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.14.q",
+      "offset": 10500441600,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.14.k",
+      "offset": 10559424000,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.14.v",
+      "offset": 10618406400,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.14.o",
+      "offset": 10677388800,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.14.ffn_norm",
+      "offset": 10736371200,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.14.up",
+      "offset": 10736378880,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.14.down_T",
+      "offset": 10993351680,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.15.attn_norm",
+      "offset": 11250324480,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.15.q",
+      "offset": 11250332160,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.15.k",
+      "offset": 11309314560,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.15.v",
+      "offset": 11368296960,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.15.o",
+      "offset": 11427279360,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.15.ffn_norm",
+      "offset": 11486261760,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.15.up",
+      "offset": 11486269440,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.15.down_T",
+      "offset": 11743242240,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.16.attn_norm",
+      "offset": 12000215040,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.16.q",
+      "offset": 12000222720,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.16.k",
+      "offset": 12059205120,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.16.v",
+      "offset": 12118187520,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.16.o",
+      "offset": 12177169920,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.16.ffn_norm",
+      "offset": 12236152320,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.16.up",
+      "offset": 12236160000,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.16.down_T",
+      "offset": 12493132800,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.17.attn_norm",
+      "offset": 12750105600,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.17.q",
+      "offset": 12750113280,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.17.k",
+      "offset": 12809095680,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.17.v",
+      "offset": 12868078080,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.17.o",
+      "offset": 12927060480,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.17.ffn_norm",
+      "offset": 12986042880,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.17.up",
+      "offset": 12986050560,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.17.down_T",
+      "offset": 13243023360,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.18.attn_norm",
+      "offset": 13499996160,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.18.q",
+      "offset": 13500003840,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.18.k",
+      "offset": 13558986240,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.18.v",
+      "offset": 13617968640,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.18.o",
+      "offset": 13676951040,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.18.ffn_norm",
+      "offset": 13735933440,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.18.up",
+      "offset": 13735941120,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.18.down_T",
+      "offset": 13992913920,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.19.attn_norm",
+      "offset": 14249886720,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.19.q",
+      "offset": 14249894400,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.19.k",
+      "offset": 14308876800,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.19.v",
+      "offset": 14367859200,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.19.o",
+      "offset": 14426841600,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.19.ffn_norm",
+      "offset": 14485824000,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.19.up",
+      "offset": 14485831680,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.19.down_T",
+      "offset": 14742804480,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.20.attn_norm",
+      "offset": 14999777280,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.20.q",
+      "offset": 14999784960,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.20.k",
+      "offset": 15058767360,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.20.v",
+      "offset": 15117749760,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.20.o",
+      "offset": 15176732160,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.20.ffn_norm",
+      "offset": 15235714560,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.20.up",
+      "offset": 15235722240,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.20.down_T",
+      "offset": 15492695040,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.21.attn_norm",
+      "offset": 15749667840,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.21.q",
+      "offset": 15749675520,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.21.k",
+      "offset": 15808657920,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.21.v",
+      "offset": 15867640320,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.21.o",
+      "offset": 15926622720,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.21.ffn_norm",
+      "offset": 15985605120,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.21.up",
+      "offset": 15985612800,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.21.down_T",
+      "offset": 16242585600,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.22.attn_norm",
+      "offset": 16499558400,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.22.q",
+      "offset": 16499566080,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.22.k",
+      "offset": 16558548480,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.22.v",
+      "offset": 16617530880,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.22.o",
+      "offset": 16676513280,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.22.ffn_norm",
+      "offset": 16735495680,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.22.up",
+      "offset": 16735503360,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.22.down_T",
+      "offset": 16992476160,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.23.attn_norm",
+      "offset": 17249448960,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.23.q",
+      "offset": 17249456640,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.23.k",
+      "offset": 17308439040,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.23.v",
+      "offset": 17367421440,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.23.o",
+      "offset": 17426403840,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.23.ffn_norm",
+      "offset": 17485386240,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.23.up",
+      "offset": 17485393920,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.23.down_T",
+      "offset": 17742366720,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.24.attn_norm",
+      "offset": 17999339520,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.24.q",
+      "offset": 17999347200,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.24.k",
+      "offset": 18058329600,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.24.v",
+      "offset": 18117312000,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.24.o",
+      "offset": 18176294400,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.24.ffn_norm",
+      "offset": 18235276800,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.24.up",
+      "offset": 18235284480,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.24.down_T",
+      "offset": 18492257280,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.25.attn_norm",
+      "offset": 18749230080,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.25.q",
+      "offset": 18749237760,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.25.k",
+      "offset": 18808220160,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.25.v",
+      "offset": 18867202560,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.25.o",
+      "offset": 18926184960,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.25.ffn_norm",
+      "offset": 18985167360,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.25.up",
+      "offset": 18985175040,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.25.down_T",
+      "offset": 19242147840,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.26.attn_norm",
+      "offset": 19499120640,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.26.q",
+      "offset": 19499128320,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.26.k",
+      "offset": 19558110720,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.26.v",
+      "offset": 19617093120,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.26.o",
+      "offset": 19676075520,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.26.ffn_norm",
+      "offset": 19735057920,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.26.up",
+      "offset": 19735065600,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.26.down_T",
+      "offset": 19992038400,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.27.attn_norm",
+      "offset": 20249011200,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.27.q",
+      "offset": 20249018880,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.27.k",
+      "offset": 20308001280,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.27.v",
+      "offset": 20366983680,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.27.o",
+      "offset": 20425966080,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.27.ffn_norm",
+      "offset": 20484948480,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.27.up",
+      "offset": 20484956160,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.27.down_T",
+      "offset": 20741928960,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.28.attn_norm",
+      "offset": 20998901760,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.28.q",
+      "offset": 20998909440,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.28.k",
+      "offset": 21057891840,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.28.v",
+      "offset": 21116874240,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.28.o",
+      "offset": 21175856640,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.28.ffn_norm",
+      "offset": 21234839040,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.28.up",
+      "offset": 21234846720,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.28.down_T",
+      "offset": 21491819520,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.29.attn_norm",
+      "offset": 21748792320,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.29.q",
+      "offset": 21748800000,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.29.k",
+      "offset": 21807782400,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.29.v",
+      "offset": 21866764800,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.29.o",
+      "offset": 21925747200,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.29.ffn_norm",
+      "offset": 21984729600,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.29.up",
+      "offset": 21984737280,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.29.down_T",
+      "offset": 22241710080,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.30.attn_norm",
+      "offset": 22498682880,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.30.q",
+      "offset": 22498690560,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.30.k",
+      "offset": 22557672960,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.30.v",
+      "offset": 22616655360,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.30.o",
+      "offset": 22675637760,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.30.ffn_norm",
+      "offset": 22734620160,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.30.up",
+      "offset": 22734627840,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.30.down_T",
+      "offset": 22991600640,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.31.attn_norm",
+      "offset": 23248573440,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.31.q",
+      "offset": 23248581120,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.31.k",
+      "offset": 23307563520,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.31.v",
+      "offset": 23366545920,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.31.o",
+      "offset": 23425528320,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.31.ffn_norm",
+      "offset": 23484510720,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.31.up",
+      "offset": 23484518400,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.31.down_T",
+      "offset": 23741491200,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.32.attn_norm",
+      "offset": 23998464000,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.32.q",
+      "offset": 23998471680,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.32.k",
+      "offset": 24057454080,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.32.v",
+      "offset": 24116436480,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.32.o",
+      "offset": 24175418880,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.32.ffn_norm",
+      "offset": 24234401280,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.32.up",
+      "offset": 24234408960,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.32.down_T",
+      "offset": 24491381760,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.33.attn_norm",
+      "offset": 24748354560,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.33.q",
+      "offset": 24748362240,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.33.k",
+      "offset": 24807344640,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.33.v",
+      "offset": 24866327040,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.33.o",
+      "offset": 24925309440,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.33.ffn_norm",
+      "offset": 24984291840,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.33.up",
+      "offset": 24984299520,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.33.down_T",
+      "offset": 25241272320,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.34.attn_norm",
+      "offset": 25498245120,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.34.q",
+      "offset": 25498252800,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.34.k",
+      "offset": 25557235200,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.34.v",
+      "offset": 25616217600,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.34.o",
+      "offset": 25675200000,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.34.ffn_norm",
+      "offset": 25734182400,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.34.up",
+      "offset": 25734190080,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.34.down_T",
+      "offset": 25991162880,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "layers.35.attn_norm",
+      "offset": 26248135680,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.35.q",
+      "offset": 26248143360,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.35.k",
+      "offset": 26307125760,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.35.v",
+      "offset": 26366108160,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.35.o",
+      "offset": 26425090560,
+      "shape": [
+        7680,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.35.ffn_norm",
+      "offset": 26484072960,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "layers.35.up",
+      "offset": 26484080640,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "hidden"
+    },
+    {
+      "name": "layers.35.down_T",
+      "offset": 26741053440,
+      "shape": [
+        33460,
+        7680
+      ],
+      "law": "ffn"
+    },
+    {
+      "name": "norm",
+      "offset": 26998026240,
+      "shape": [
+        7680
+      ],
+      "law": "gain"
+    },
+    {
+      "name": "output",
+      "offset": 26998033920,
+      "shape": [
+        256,
+        7680
+      ],
+      "law": "hidden"
+    }
+  ],
+  "shard_bytes": 4194304,
+  "shards": 6438
+}

@@ -44,22 +44,26 @@ func (r *Row) UnmarshalJSON(src []byte) error {
 }
 
 type Task struct {
-	Profile string
-	Mode    string
-	RoundID string `json:"round_id"`
-	TaskID  string `json:"task_id"`
-	PoolID  string `json:"pool_id"`
-	Slots   []int
-	Anchor  []int
-	Budget  int64
-	Protect []Row
-	Groups  [][]Row `json:"gain_groups"`
-	Hist    []int
-	P       int
+	Network   string
+	Objective string
+	Profile   string
+	Mode      string
+	RoundID   string `json:"round_id"`
+	TaskID    string `json:"task_id"`
+	PoolID    string `json:"pool_id"`
+	Slots     []int
+	Anchor    []int
+	Budget    int64
+	Protect   []Row
+	Groups    [][]Row `json:"gain_groups"`
+	Hist      []int
+	P         int
 }
 type Pool struct {
-	PoolID string `json:"pool_id"`
-	Groups [][]int64
+	GroupIDs []uint64 `json:"group_ids"`
+	Fraction int      `json:"fraction_bits"`
+	PoolID   string   `json:"pool_id"`
+	Groups   [][]int64
 }
 type IDs [32]int
 type Problem struct {

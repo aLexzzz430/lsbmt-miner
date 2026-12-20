@@ -1,4 +1,4 @@
-// LSBMT 5M research testnet miner. Explicit foreground use only.
+// LSBMT 27B genesis miner. Explicit foreground use only.
 package main
 
 import (
@@ -135,7 +135,7 @@ func run() error {
 	runtime.GOMAXPROCS(1)
 	single := flag.Bool("once", false, "完成一轮结算后退出")
 	effort := flag.Duration("time", 8*time.Second, "每轮本地搜索时长，例如 3s")
-	server := flag.String("server", "", "指定同一测试网的 HTTPS 入口，跳过公开目录")
+	server := flag.String("server", "", "指定同一创世池的 HTTPS 入口，跳过公开目录")
 	onlyID := flag.Bool("identity", false, "只输出本机公钥和配置路径")
 	showVersion := flag.Bool("version", false, "显示版本")
 	flag.Parse()
@@ -161,7 +161,7 @@ func run() error {
 		fmt.Println(dir)
 		return nil
 	}
-	fmt.Printf("LSBMT Miner v%s  ·  5M 研究测试网  ·  无代币奖励\n", version)
+	fmt.Printf("LSBMT Miner v%s  ·  27B 创世池  ·  无代币奖励\n", version)
 	fmt.Printf("本机身份 %s…   前台单线程   Ctrl+C 停止\n", pub[:16])
 	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer cancel()

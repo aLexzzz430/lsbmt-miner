@@ -25,7 +25,13 @@ jobs:
                   raw = res.read(4194304)
                   print(path, res.status, len(raw), 'bytes', flush=True)
                   return json.loads(raw)
-          directory = get("/v1/rounds/current")
+          assert get("/genesis.json") == json.loads(Path("genesis.json").read_text())
+          import time
+          for _ in range(4):
+              directory = get("/v1/status")["round"]
+              if directory: break
+              time.sleep(1)
+          assert directory and directory["round_id"].startswith("lsbmt-27b-01-R")
           desc = directory["tasks"][0]
           assert desc["task"] == "/v1/tasks/"+desc["task_id"]
           assert desc["pool"] == "/files/"+desc["pool_id"]+".json"
@@ -35,5 +41,5 @@ jobs:
           assert t["pool_id"] == p["pool_id"] == desc["pool_id"]
           assert len(t["anchor"]) == len(t["slots"]) == 32
           assert all(len(p["groups"][j]) == 256 for j in t["slots"])
-          print("Public 5M round", directory["round_id"], directory["status"], "downloaded")
+          print("Public 27B round", directory["round_id"], directory["status"], "downloaded")
           PY

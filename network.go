@@ -20,11 +20,11 @@ import (
 	"time"
 )
 
-const network = "lsbmt-5m-01"
+const network = "lsbmt-27b-01"
 const directory = "https://raw.githubusercontent.com/aLexzzz430/lsbmt-miner/main/network.json"
-const version = "0.1.0"
+const version = "0.2.0"
 
-var embeddedEndpoint = "https://surround-barely-lets-does.trycloudflare.com"
+var embeddedEndpoint = "https://instructors-vegetables-formats-held.trycloudflare.com"
 var validID = regexp.MustCompile("^[A-Za-z0-9._~-]{1,100}$")
 
 type Round struct {
@@ -182,7 +182,7 @@ func (c *Client) remain(close int64) time.Duration {
 	return time.Until(time.UnixMilli(close).Add(-c.skew))
 }
 func (c *Client) fetch(ctx context.Context, rd Round) (*Problem, error) {
-	if rd.Mode != "live" || len(rd.Tasks) == 0 || !validID.MatchString(rd.RoundID) {
+	if !strings.HasPrefix(rd.RoundID, network+"-R") || rd.Mode != "live" || len(rd.Tasks) == 0 || !validID.MatchString(rd.RoundID) {
 		return nil, errors.New("无有效题目")
 	}
 	e := rd.Tasks[0]
@@ -197,8 +197,11 @@ func (c *Client) fetch(ctx context.Context, rd Round) (*Problem, error) {
 	if err := c.call(ctx, "GET", e.Pool, nil, &p, false); err != nil {
 		return nil, err
 	}
-	if p.PoolID != e.PoolID || t.TaskID != e.ID || t.RoundID != rd.RoundID || t.Mode != "live" {
+	if t.Network != network || t.Objective != "residual-pair-v1" || p.PoolID != e.PoolID || t.TaskID != e.ID || t.RoundID != rd.RoundID || t.Mode != "live" {
 		return nil, errors.New("轮次与任务不匹配")
+	}
+	if err := checkGenesisPool(&p); err != nil {
+		return nil, err
 	}
 	return compile(&t, &p)
 }
